@@ -1,0 +1,94 @@
+import java.util.Scanner;
+
+public class SmartParkingSystem {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String[] vehicle = new String[5];
+        int choice;
+
+        do {
+
+            System.out.println("\nSMART PARKING SYSTEM");
+            System.out.println("1. Park Vehicle");
+            System.out.println("2. Remove Vehicle");
+            System.out.println("3. View Parking");
+            System.out.println("4. Exit");
+            System.out.print("Enter choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine();
+
+            switch (choice) {
+
+                case 1:
+
+                    boolean parked = false;
+
+                    for (int i = 0; i < vehicle.length; i++) {
+
+                        if (vehicle[i] == null) {
+
+                            System.out.print("Enter Vehicle Number: ");
+                            vehicle[i] = sc.nextLine();
+
+                            System.out.println("Vehicle Parked at Slot " + (i + 1));
+                            parked = true;
+                            break;
+                        }
+                    }
+
+                    if (!parked) {
+                        System.out.println("Parking Full!");
+                    }
+
+                    break;
+
+                case 2:
+
+                    System.out.print("Enter Slot Number: ");
+                    int slot = sc.nextInt();
+
+                    if (slot >= 1 && slot <= 5 && vehicle[slot - 1] != null) {
+
+                        System.out.println("Vehicle Removed: " + vehicle[slot - 1]);
+                        vehicle[slot - 1] = null;
+
+                    } else {
+                        System.out.println("Invalid Slot!");
+                    }
+
+                    break;
+
+                case 3:
+
+                    System.out.println("\nPARKING STATUS");
+
+                    for (int i = 0; i < vehicle.length; i++) {
+
+                        if (vehicle[i] == null) {
+                            System.out.println("Slot " + (i + 1) + " : Empty");
+                        } else {
+                            System.out.println("Slot " + (i + 1) + " : " + vehicle[i]);
+                        }
+                    }
+
+                    break;
+
+                case 4:
+
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+
+                    System.out.println("Wrong Choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
